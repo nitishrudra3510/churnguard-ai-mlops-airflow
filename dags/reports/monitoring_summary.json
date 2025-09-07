@@ -1,0 +1,257 @@
+{
+  "monitoring_timestamp": "2025-09-08T00:51:40.745361",
+  "model_performance": {
+    "accuracy": 0.7203065134099617,
+    "accuracy_above_threshold": false,
+    "threshold": 0.8
+  },
+  "data_drift": {
+    "features_checked": 34,
+    "drift_detected_count": 0,
+    "drift_details": {
+      "gender_Male": {
+        "ks_statistic": 0.01823289633138702,
+        "p_value": 0.9999921614731285,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "Partner_Yes": {
+        "ks_statistic": 0.05909319035902709,
+        "p_value": 0.3347497920558381,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "Dependents_Yes": {
+        "ks_statistic": 0.04130708873465291,
+        "p_value": 0.7716135260944095,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "PhoneService_Yes": {
+        "ks_statistic": 0.015723501401588874,
+        "p_value": 0.999999909362981,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "MultipleLines_No phone service": {
+        "ks_statistic": 0.015723501401588874,
+        "p_value": 0.999999909362981,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "MultipleLines_Yes": {
+        "ks_statistic": 0.0027542139473394293,
+        "p_value": 1.0,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "InternetService_Fiber optic": {
+        "ks_statistic": 0.003727369542066028,
+        "p_value": 1.0,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "InternetService_No": {
+        "ks_statistic": 0.020075159438385174,
+        "p_value": 0.999923966808512,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "OnlineSecurity_No internet service": {
+        "ks_statistic": 0.020075159438385174,
+        "p_value": 0.999923966808512,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "OnlineSecurity_Yes": {
+        "ks_statistic": 0.04286168949604005,
+        "p_value": 0.7318171216731091,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "OnlineBackup_No internet service": {
+        "ks_statistic": 0.020075159438385174,
+        "p_value": 0.999923966808512,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "OnlineBackup_Yes": {
+        "ks_statistic": 0.06372639026599586,
+        "p_value": 0.25184216126109765,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "DeviceProtection_No internet service": {
+        "ks_statistic": 0.020075159438385174,
+        "p_value": 0.999923966808512,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "DeviceProtection_Yes": {
+        "ks_statistic": 0.02391881801378331,
+        "p_value": 0.9982116372800778,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "TechSupport_No internet service": {
+        "ks_statistic": 0.020075159438385174,
+        "p_value": 0.999923966808512,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "TechSupport_Yes": {
+        "ks_statistic": 0.02065660460504572,
+        "p_value": 0.9998623425848201,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "StreamingTV_No internet service": {
+        "ks_statistic": 0.020075159438385174,
+        "p_value": 0.999923966808512,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "StreamingTV_Yes": {
+        "ks_statistic": 0.04076236642062355,
+        "p_value": 0.785187241178025,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "StreamingMovies_No internet service": {
+        "ks_statistic": 0.020075159438385174,
+        "p_value": 0.999923966808512,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "StreamingMovies_Yes": {
+        "ks_statistic": 0.03469697526103828,
+        "p_value": 0.914018221255044,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "Contract_One year": {
+        "ks_statistic": 0.037010514976803396,
+        "p_value": 0.8707280170369007,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "Contract_Two year": {
+        "ks_statistic": 0.04198034103289144,
+        "p_value": 0.7545525093377466,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "PaperlessBilling_Yes": {
+        "ks_statistic": 0.0011934927105137526,
+        "p_value": 1.0,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "PaymentMethod_Credit card (automatic)": {
+        "ks_statistic": 0.0045719951525834525,
+        "p_value": 1.0,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "PaymentMethod_Electronic check": {
+        "ks_statistic": 0.005355416008715557,
+        "p_value": 1.0,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "PaymentMethod_Mailed check": {
+        "ks_statistic": 0.013697624031434761,
+        "p_value": 0.9999999996267949,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "SeniorCitizen": {
+        "ks_statistic": 0.006206162094671514,
+        "p_value": 1.0,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "tenure": {
+        "ks_statistic": 0.050285826202979444,
+        "p_value": 0.5361690416672493,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "MonthlyCharges": {
+        "ks_statistic": 0.07553278738692422,
+        "p_value": 0.11007897493465028,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "TotalCharges": {
+        "ks_statistic": 0.06274711419583073,
+        "p_value": 0.267979499227848,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "TotalCharges_missing": {
+        "ks_statistic": 0.0024114673227816335,
+        "p_value": 1.0,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "num_services": {
+        "ks_statistic": 0.06287564418003991,
+        "p_value": 0.26581948089762414,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "monthly_charges_per_service": {
+        "ks_statistic": 0.08120646811844344,
+        "p_value": 0.07031268325049969,
+        "drift_detected": false,
+        "drift_severity": "low"
+      },
+      "total_charges_per_month": {
+        "ks_statistic": 0.08032511965529482,
+        "p_value": 0.07554385696251407,
+        "drift_detected": false,
+        "drift_severity": "low"
+      }
+    }
+  },
+  "prediction_distribution": {
+    "statistics": {
+      "mean_probability": 0.3555639684200287,
+      "std_probability": 0.0793219730257988,
+      "min_probability": 0.11607850342988968,
+      "max_probability": 0.5987270474433899,
+      "median_probability": 0.35005640983581543,
+      "q25_probability": 0.3047177791595459,
+      "q75_probability": 0.40538856387138367
+    },
+    "anomalies_detected": 1,
+    "anomalies": [
+      "Low variance in predictions (std < 0.1)"
+    ]
+  },
+  "alerts": {
+    "total_alerts": 2,
+    "high_severity": 1,
+    "medium_severity": 1,
+    "low_severity": 0,
+    "alert_details": [
+      {
+        "type": "accuracy_degradation",
+        "severity": "high",
+        "message": "Model accuracy 0.7203 is below threshold 0.80",
+        "timestamp": "2025-09-08T00:51:40.743314"
+      },
+      {
+        "type": "prediction_anomaly",
+        "severity": "medium",
+        "message": "Low variance in predictions (std < 0.1)",
+        "timestamp": "2025-09-08T00:51:40.744847"
+      }
+    ]
+  },
+  "recommendations": [
+    "Consider retraining the model due to accuracy degradation",
+    "Review prediction distribution anomalies"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "original_shape": [
+    7043,
+    21
+  ],
+  "cleaned_shape": [
+    7043,
+    21
+  ],
+  "columns_removed": [
+    "customerID"
+  ],
+  "columns_added": [
+    "TotalCharges_missing"
+  ],
+  "missing_values_handled": {
+    "TotalCharges": {
+      "original_missing": 0,
+      "filled_with": 0,
+      "missing_indicator_added": true
+    }
+  },
+  "data_types_changed": {
+    "TotalCharges": "object -> float64"
+  }
+}

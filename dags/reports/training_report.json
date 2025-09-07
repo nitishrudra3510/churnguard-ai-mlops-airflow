@@ -1,0 +1,42 @@
+{
+  "training_metadata": {
+    "timestamp": "2025-09-08T00:50:10.465281",
+    "best_model": "xgboost",
+    "best_cv_score": 0.5109737841656158,
+    "total_models_trained": 3
+  },
+  "model_scores": {
+    "logistic_regression": {
+      "cv_mean": 0.4945271083421135,
+      "cv_std": 0.02328483976550056,
+      "auc_score": 0.5363424504626446,
+      "best_params": {
+        "model__solver": "liblinear",
+        "model__penalty": "l2",
+        "model__C": 100
+      }
+    },
+    "random_forest": {
+      "cv_mean": 0.5031829359071848,
+      "cv_std": 0.010490953318951217,
+      "auc_score": 0.9241966049756059,
+      "best_params": {
+        "model__n_estimators": 200,
+        "model__min_samples_split": 5,
+        "model__min_samples_leaf": 1,
+        "model__max_depth": 10
+      }
+    },
+    "xgboost": {
+      "cv_mean": 0.5109737841656158,
+      "cv_std": 0.018058132673460202,
+      "auc_score": 0.6307177283071987,
+      "best_params": {
+        "model__subsample": 0.9,
+        "model__n_estimators": 100,
+        "model__max_depth": 3,
+        "model__learning_rate": 0.1
+      }
+    }
+  }
+}
