@@ -1,3 +1,4 @@
+
 """
 Model Performance Dashboard
 A simple web dashboard to visualize model performance and monitoring results
@@ -6,10 +7,21 @@ A simple web dashboard to visualize model performance and monitoring results
 import streamlit as st
 import pandas as pd
 import json
-import plotly.express as px
-import plotly.graph_objects as go
 from pathlib import Path
 import logging
+import matplotlib.pyplot as plt
+
+# Try to import plotly, but handle if it's not available
+try:
+    import plotly.express as px
+    import plotly.graph_objects as go
+    PLOTLY_AVAILABLE = True
+except ImportError:
+    PLOTLY_AVAILABLE = False
+    st.warning("Plotly not available. Some charts will be simplified.")
+
+# Set page config early to avoid runtime issues
+st.set_page_config(page_title="ChurnGuard AI Dashboard", page_icon="🎯", layout="wide")
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
@@ -88,47 +100,73 @@ def create_metrics_dashboard(reports):
     cv_scores = [reports['training']['model_scores'][model]['cv_mean'] for model in models]
     auc_scores = [reports['training']['model_scores'][model]['auc_score'] for model in models]
     
-    fig = go.Figure()
-    fig.add_trace(go.Bar(name='CV Score', x=models, y=cv_scores))
-    fig.add_trace(go.Bar(name='AUC Score', x=models, y=auc_scores))
-    
-    fig.update_layout(
-        title="Model Performance Comparison",
-        xaxis_title="Models",
-        yaxis_title="Score",
-        barmode='group'
-    )
-    
-    st.plotly_chart(fig, use_container_width=True)
+    if PLOTLY_AVAILABLE:
+        fig = go.Figure()
+        fig.add_trace(go.Bar(name='CV Score', x=models, y=cv_scores))
+        fig.add_trace(go.Bar(name='AUC Score', x=models, y=auc_scores))
+        
+        fig.update_layout(
+            title="Model Performance Comparison",
+            xaxis_title="Models",
+            yaxis_title="Score",
+            barmode='group'
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        # Fallback to simple table
+        comparison_df = pd.DataFrame({
+            'Model': models,
+            'CV Score': cv_scores,
+            'AUC Score': auc_scores
+        })
+        st.dataframe(comparison_df, use_container_width=True)
     
     # Confusion Matrix
     st.subheader("🎯 Confusion Matrix")
     
     cm = reports['evaluation']['confusion_matrix']
-    fig_cm = px.imshow(
-        cm,
-        text_auto=True,
-        aspect="auto",
-        title="Confusion Matrix",
-        labels=dict(x="Predicted", y="Actual")
-    )
     
-    st.plotly_chart(fig_cm, use_container_width=True)
+    if PLOTLY_AVAILABLE:
+        fig_cm = px.imshow(
+            cm,
+            text_auto=True,
+            aspect="auto",
+            title="Confusion Matrix",
+            labels=dict(x="Predicted", y="Actual")
+        )
+        st.plotly_chart(fig_cm, use_container_width=True)
+    else:
+        # Fallback to simple display
+        cm_df = pd.DataFrame(cm, columns=['Predicted No', 'Predicted Yes'], index=['Actual No', 'Actual Yes'])
+        st.dataframe(cm_df, use_container_width=True)
     
     # Prediction Distribution
     st.subheader("📈 Prediction Distribution")
     
     if 'predictions' in reports and not reports['predictions'].empty:
-        pred_proba = reports['predictions']['prediction_probability']
+        # Support both column names
+        proba_col = 'prediction_probability'
+        if proba_col not in reports['predictions'].columns:
+            proba_col = 'probability'
+        pred_proba = reports['predictions'][proba_col]
         
-        fig_dist = px.histogram(
-            pred_proba,
-            nbins=20,
-            title="Prediction Probability Distribution",
-            labels={'x': 'Prediction Probability', 'y': 'Count'}
-        )
-        
-        st.plotly_chart(fig_dist, use_container_width=True)
+        if PLOTLY_AVAILABLE:
+            fig_dist = px.histogram(
+                pred_proba,
+                nbins=20,
+                title="Prediction Probability Distribution",
+                labels={'x': 'Prediction Probability', 'y': 'Count'}
+            )
+            st.plotly_chart(fig_dist, use_container_width=True)
+        else:
+            # Fallback to matplotlib histogram to avoid Streamlit API errors
+            fig, ax = plt.subplots(figsize=(8, 4))
+            ax.hist(pred_proba.dropna().values, bins=20, color="#4C78A8", edgecolor="#2F3E4E")
+            ax.set_xlabel("Prediction Probability")
+            ax.set_ylabel("Count")
+            ax.set_title("Prediction Probability Distribution")
+            st.pyplot(fig, clear_figure=True)
     
     # Monitoring Alerts
     st.subheader("🚨 Monitoring Alerts")

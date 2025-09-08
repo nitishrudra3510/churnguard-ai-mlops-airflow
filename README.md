@@ -443,6 +443,35 @@ chmod +x run_api.sh run_pipeline_once.sh start_airflow_local.sh run_dashboard.sh
 ./run_dashboard.sh
 ```
 
+### 🎯 Streamlit Dashboard (Updated)
+
+The project includes two Streamlit dashboards:
+
+- `working_dashboard.py` (recommended): lightweight, most reliable
+- `dashboard.py`: full dashboard with Plotly charts
+
+Run any one of these options:
+
+```bash
+# Option A) Recommended: run reliable dashboard on a fresh port
+source venv/bin/activate
+./run_dashboard.sh 8504 working_dashboard.py
+# Open: http://localhost:8504
+
+# Option B) Run full dashboard manually on a clean port
+source venv/bin/activate
+streamlit run dashboard.py --server.port 8505 --server.address 127.0.0.1
+# Open: http://127.0.0.1:8505
+
+# If a port is busy or a previous process was suspended (Ctrl+Z):
+lsof -ti:8504,8505 | xargs -r kill -9
+```
+
+Notes:
+- If you see a blank page, switch to a fresh port as above and hard refresh the browser (Cmd/Ctrl+Shift+R).
+- We replaced unsupported `st.histogram` with matplotlib for stability.
+- The dashboard auto-detects probability column name (`probability` or `prediction_probability`).
+
 ### 📊 **Performance Dashboard**
 
 The project includes a Streamlit dashboard for visualizing model performance:
@@ -549,4 +578,3 @@ For issues and questions:
 - [ ] A/B testing framework
 - [ ] Multi-model ensemble support
 - [ ] Advanced alerting and notification system
-# churnguard-ai-mlops-airflow

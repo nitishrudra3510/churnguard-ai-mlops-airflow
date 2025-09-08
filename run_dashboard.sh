@@ -17,6 +17,16 @@ else
     source venv/bin/activate
 fi
 
+# Ensure Streamlit is installed
+python -c "import streamlit" 2>/dev/null || {
+  echo "📦 Installing Streamlit..."
+  pip install --no-cache-dir streamlit >/dev/null 2>&1 || pip install streamlit
+}
+
+# Free default and fallback ports if occupied
+lsof -ti:8501 | xargs -r kill -9 >/dev/null 2>&1 || true
+lsof -ti:8502 | xargs -r kill -9 >/dev/null 2>&1 || true
+
 # Check if reports exist
 if [ ! -f "dags/reports/evaluation_metrics.json" ]; then
     echo "⚠️  No evaluation reports found. Running pipeline first..."
@@ -42,10 +52,14 @@ if [ ! -f "dags/reports/evaluation_metrics.json" ]; then
     python src/explain_model.py
 fi
 
-# Start Streamlit dashboard
+# Start Streamlit dashboard (use lighter, reliable dashboard by default)
+PORT=${1:-8502}
+APP=${2:-working_dashboard.py}
+
 echo "🚀 Starting Streamlit dashboard..."
-echo "Dashboard will be available at: http://localhost:8501"
+echo "App: ${APP}"
+echo "Dashboard will be available at: http://localhost:${PORT}"
 echo "Press Ctrl+C to stop the dashboard"
 echo ""
 
-streamlit run dashboard.py --server.port 8501 --server.address 0.0.0.0
+streamlit run "${APP}" --server.port ${PORT} --server.address 127.0.0.1
